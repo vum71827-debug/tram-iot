@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: huce-iot-station
+    runtime: node
+    rootDir: backend
+    plan: starter
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/state
+    disk:
+      name: history
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DB_PATH
+        value: /var/data/station.db
+      - key: MQTT_BASE
+        value: huce/hung/tram-84d971cb68
+      - key: CORS_ORIGIN
+        sync: false
+      - key: CONTROL_TOKEN
+        generateValue: true
